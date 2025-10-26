@@ -14,13 +14,154 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      comments: {
+        Row: {
+          content: string
+          created_at: string | null
+          id: string
+          user_id: string
+          work_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string | null
+          id?: string
+          user_id: string
+          work_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string | null
+          id?: string
+          user_id?: string
+          work_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comments_work_id_fkey"
+            columns: ["work_id"]
+            isOneToOne: false
+            referencedRelation: "works"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string | null
+          id: string
+          name: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string | null
+          id: string
+          name: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string | null
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      tutorials: {
+        Row: {
+          content: string
+          created_at: string | null
+          difficulty: string | null
+          id: string
+          media_url: string | null
+          title: string
+          work_id: string | null
+        }
+        Insert: {
+          content: string
+          created_at?: string | null
+          difficulty?: string | null
+          id?: string
+          media_url?: string | null
+          title: string
+          work_id?: string | null
+        }
+        Update: {
+          content?: string
+          created_at?: string | null
+          difficulty?: string | null
+          id?: string
+          media_url?: string | null
+          title?: string
+          work_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tutorials_work_id_fkey"
+            columns: ["work_id"]
+            isOneToOne: false
+            referencedRelation: "works"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      works: {
+        Row: {
+          author_id: string
+          created_at: string | null
+          description: string | null
+          id: string
+          image_url: string
+          tags: string[] | null
+          title: string
+          views: number | null
+        }
+        Insert: {
+          author_id: string
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url: string
+          tags?: string[] | null
+          title: string
+          views?: number | null
+        }
+        Update: {
+          author_id?: string
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string
+          tags?: string[] | null
+          title?: string
+          views?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "works_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      increment_work_views: { Args: { work_id: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never
