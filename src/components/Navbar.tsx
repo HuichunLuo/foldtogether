@@ -1,32 +1,74 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
+import { Upload, LogOut, User } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 const Navbar = () => {
+  const { user, signOut } = useAuth();
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <span className="text-2xl">🦢</span>
-          <span className="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-            折纸艺术
+        <Link to="/" className="flex items-center space-x-2">
+          <span className="text-2xl">📄</span>
+          <span className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            一纸幻想
           </span>
-        </div>
+        </Link>
         
         <div className="hidden md:flex items-center space-x-8">
-          <a href="#home" className="text-foreground hover:text-primary transition-colors">
+          <Link to="/" className="text-foreground hover:text-primary transition-colors">
             首页
-          </a>
-          <a href="#tutorials" className="text-foreground hover:text-primary transition-colors">
+          </Link>
+          <Link to="/tutorials" className="text-foreground hover:text-primary transition-colors">
             教程
-          </a>
-          <a href="#gallery" className="text-foreground hover:text-primary transition-colors">
-            作品
-          </a>
-          <a href="#about" className="text-foreground hover:text-primary transition-colors">
+          </Link>
+          <Link to="/community" className="text-foreground hover:text-primary transition-colors">
+            社区
+          </Link>
+          <Link to="/about" className="text-foreground hover:text-primary transition-colors">
             关于
-          </a>
+          </Link>
         </div>
 
-        <Button className="hidden md:flex">开始学习</Button>
+        <div className="flex items-center gap-4">
+          {user ? (
+            <>
+              <Link to="/upload">
+                <Button size="sm" className="gap-2">
+                  <Upload className="w-4 h-4" />
+                  <span className="hidden md:inline">上传作品</span>
+                </Button>
+              </Link>
+              <DropdownMenu>
+                <DropdownMenuTrigger>
+                  <Avatar className="cursor-pointer">
+                    <AvatarFallback className="bg-primary text-primary-foreground">
+                      <User className="w-4 h-4" />
+                    </AvatarFallback>
+                  </Avatar>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={() => signOut()}>
+                    <LogOut className="w-4 h-4 mr-2" />
+                    退出登录
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </>
+          ) : (
+            <Link to="/auth">
+              <Button>登录 / 注册</Button>
+            </Link>
+          )}
+        </div>
       </div>
     </nav>
   );
