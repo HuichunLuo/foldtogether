@@ -19,55 +19,39 @@ const WorkCard = ({ id, title, imageUrl, author, views }: WorkCardProps) => {
 
   return (
     <Link to={`/work/${id}`}>
-      <Card 
-        className="group overflow-hidden hover:shadow-[var(--shadow-elevated)] transition-all duration-500 cursor-pointer bg-card/50 backdrop-blur-sm border-white/5"
+      <div 
+        className="group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        <div className="relative overflow-hidden rounded-lg">
+        {/* 图片 */}
+        <div className="relative overflow-hidden">
           <img
             src={imageUrl}
             alt={title}
-            className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+            className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-300"
           />
           
-          {/* Gradient Overlay */}
-          <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-60'}`}>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="font-bold text-xl mb-3 line-clamp-2">{title}</h3>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/20">
-                    {author.avatarUrl ? (
-                      <img
-                        src={author.avatarUrl}
-                        alt={author.name}
-                        className="w-full h-full rounded-full object-cover"
-                      />
-                    ) : (
-                      <span className="text-sm font-medium">{author.name[0]}</span>
-                    )}
-                  </div>
-                  <span className="text-sm font-medium">{author.name}</span>
-                </div>
-                <div className="flex items-center gap-3 text-sm">
-                  <div className="flex items-center gap-1.5 bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10">
-                    <Eye className="w-4 h-4" />
-                    <span className="font-medium">{views}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Hover Heart */}
-          <div className={`absolute top-4 right-4 transition-all duration-300 ${isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}>
-            <button className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors">
-              <Heart className="w-5 h-5 text-white" />
+          {/* 悬停时显示的操作按钮 */}
+          <div className={`absolute top-3 right-3 transition-all duration-300 ${isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}>
+            <button className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors shadow-sm">
+              <Heart className="w-4 h-4 text-gray-700" />
             </button>
           </div>
         </div>
-      </Card>
+        
+        {/* 作品信息 */}
+        <div className="p-3">
+          <h3 className="font-medium text-sm text-gray-900 line-clamp-2 mb-2">{title}</h3>
+          <div className="flex items-center justify-between text-xs text-gray-500">
+            <span>{author.name}</span>
+            <div className="flex items-center gap-1">
+              <Eye className="w-3 h-3" />
+              <span>{views}</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </Link>
   );
 };

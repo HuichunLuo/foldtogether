@@ -7,6 +7,8 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
+import { ArrowLeft } from "lucide-react";
+import BottomNavbar from "@/components/BottomNavbar";
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -52,17 +54,32 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4 relative overflow-hidden">
-      {/* Background Glow */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[120px]"></div>
-      
-      <Card className="w-full max-w-md glass-card border-white/10 relative z-10">
+    <div className="min-h-screen bg-gray-800 pb-20">
+      {/* 顶部导航栏 */}
+      <div className="bg-gray-900 px-4 py-4 border-b border-gray-700">
+        <div className="flex items-center justify-between">
+          <Button
+            onClick={() => navigate("/")}
+            variant="ghost"
+            size="sm"
+            className="text-gray-400 hover:text-white hover:bg-gray-800"
+          >
+            <ArrowLeft className="w-5 h-5 mr-2" />
+            返回首页
+          </Button>
+          <h1 className="text-lg font-semibold text-white">登录 / 注册</h1>
+          <div className="w-16"></div> {/* 占位符，保持标题居中 */}
+        </div>
+      </div>
+
+      {/* 登录/注册卡片 */}
+      <div className="px-4 py-6">
+        <Card className="w-full max-w-md mx-auto bg-gray-900 border-gray-700">
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            一纸幻想
+          <CardTitle className="text-3xl font-bold text-white">
+            折纸
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-gray-400">
             {isLogin ? "登录您的账户" : "创建新账户开始折纸之旅"}
           </CardDescription>
         </CardHeader>
@@ -143,7 +160,11 @@ const Auth = () => {
             </TabsContent>
           </Tabs>
         </CardContent>
-      </Card>
+        </Card>
+      </div>
+
+      {/* 底部导航栏 */}
+      <BottomNavbar />
     </div>
   );
 };

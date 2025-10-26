@@ -49,9 +49,9 @@ const MasonryGrid = () => {
 
   if (loading) {
     return (
-      <div className="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
-        {[...Array(8)].map((_, i) => (
-          <Skeleton key={i} className="w-full h-64 break-inside-avoid" />
+      <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-4 space-y-4">
+        {[...Array(10)].map((_, i) => (
+          <Skeleton key={i} className="w-full h-48 break-inside-avoid rounded-2xl" />
         ))}
       </div>
     );
@@ -59,15 +59,15 @@ const MasonryGrid = () => {
 
   if (works.length === 0) {
     return (
-      <div className="text-center py-20">
-        <p className="text-2xl text-muted-foreground">暂无作品</p>
-        <p className="text-muted-foreground mt-2">成为第一个上传作品的创作者吧！</p>
+      <div className="text-center py-16">
+        <p className="text-lg text-gray-500">暂无作品</p>
+        <p className="text-sm text-gray-400 mt-1">成为第一个上传作品的创作者吧！</p>
       </div>
     );
   }
 
   return (
-    <div className="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
+    <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-4 space-y-4">
       {works.map((work) => (
         <div key={work.id} className="break-inside-avoid">
           <WorkCard

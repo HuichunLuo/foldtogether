@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import BottomNavbar from "@/components/BottomNavbar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -92,20 +91,18 @@ const Upload = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      
-      <div className="container mx-auto px-4 py-24 max-w-3xl">
-        <Card className="glass-card border-white/10">
+    <div className="min-h-screen bg-gray-50 pb-20">
+      <div className="container mx-auto px-4 py-6 max-w-3xl">
+        <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm">
           <CardHeader>
-            <CardTitle className="text-3xl">上传作品</CardTitle>
+            <CardTitle className="text-2xl">上传作品</CardTitle>
             <CardDescription>分享您的折纸创作</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="image">作品图片 *</Label>
-                <div className="border-2 border-dashed border-white/10 rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer bg-white/5">
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer bg-gray-50">
                   <input
                     id="image"
                     type="file"
@@ -164,7 +161,7 @@ const Upload = () => {
         </Card>
       </div>
 
-      <Footer />
+      <BottomNavbar />
     </div>
   );
 };

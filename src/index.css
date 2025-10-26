@@ -8,53 +8,52 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Modern Dark Theme - 现代暗黑主题 */
-    --background: 0 0% 8%;
-    --foreground: 0 0% 95%;
-    --card: 0 0% 12%;
-    --card-foreground: 0 0% 95%;
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 95%;
+    /* Pinterest Style - 白色主题 */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
     
-    /* Gold Accent - 金色点缀 */
-    --primary: 38 90% 60%;
-    --primary-foreground: 0 0% 8%;
+    /* Pinterest Red - Pinterest 红色 */
+    --primary: 0 100% 45%;
+    --primary-foreground: 0 0% 100%;
     
-    /* Subtle Gray - 柔和灰 */
-    --secondary: 0 0% 18%;
-    --secondary-foreground: 0 0% 95%;
+    /* Light Gray - 浅灰色 */
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 20%;
     
-    /* Rose Accent - 玫瑰金 */
-    --accent: 340 65% 55%;
-    --accent-foreground: 0 0% 95%;
+    /* Pinterest Red Accent - Pinterest 红色强调 */
+    --accent: 0 100% 45%;
+    --accent-foreground: 0 0% 100%;
     
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
     --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 95%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 38 90% 60%;
-    --radius: 1rem;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 96%;
+    --ring: 0 100% 45%;
+    --radius: 0.5rem;
     
-    --sidebar-background: 0 0% 10%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 38 90% 60%;
-    --sidebar-primary-foreground: 0 0% 8%;
-    --sidebar-accent: 0 0% 15%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 38 90% 60%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 0 100% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 20%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 0 100% 45%;
     
-    /* Custom Design Tokens */
-    --glass-bg: rgba(255, 255, 255, 0.05);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --gradient-gold: linear-gradient(135deg, hsl(38 90% 60%), hsl(45 95% 65%));
-    --gradient-rose: linear-gradient(135deg, hsl(340 65% 55%), hsl(350 70% 60%));
-    --gradient-overlay: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.8));
-    --shadow-glow: 0 0 40px hsl(38 90% 60% / 0.2);
-    --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
-    --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.5);
+    /* Pinterest Design Tokens */
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --gradient-pinterest: linear-gradient(135deg, hsl(0 100% 45%), hsl(0 100% 55%));
+    --gradient-overlay: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.6));
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.2);
   }
   
   .dark {
@@ -64,44 +63,45 @@ All colors MUST be HSL.
     --card-foreground: 0 0% 95%;
     --popover: 0 0% 12%;
     --popover-foreground: 0 0% 95%;
-    --primary: 38 90% 60%;
-    --primary-foreground: 0 0% 8%;
+    --primary: 0 100% 45%;
+    --primary-foreground: 0 0% 100%;
     --secondary: 0 0% 18%;
     --secondary-foreground: 0 0% 95%;
-    --accent: 340 65% 55%;
-    --accent-foreground: 0 0% 95%;
+    --accent: 0 100% 45%;
+    --accent-foreground: 0 0% 100%;
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 60%;
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 95%;
     --border: 0 0% 20%;
     --input: 0 0% 20%;
-    --ring: 38 90% 60%;
+    --ring: 0 100% 45%;
     
     --sidebar-background: 0 0% 10%;
     --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 38 90% 60%;
-    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-primary: 0 100% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 0% 15%;
     --sidebar-accent-foreground: 0 0% 95%;
     --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 38 90% 60%;
+    --sidebar-ring: 0 100% 45%;
   }
 }
 
-/* Glass Effect Utilities */
+/* Pinterest Style Utilities */
 .glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
 }
 
 @layer base {
