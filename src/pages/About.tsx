@@ -20,7 +20,7 @@ const About = () => {
         </div>
 
         <div className="space-y-8">
-          <Card>
+          <Card className="glass-card border-white/5">
             <CardContent className="p-8">
               <h2 className="text-3xl font-bold mb-4">品牌理念</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
@@ -31,7 +31,7 @@ const About = () => {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="glass-card border-white/5">
             <CardContent className="p-8">
               <h2 className="text-3xl font-bold mb-4">我们的使命</h2>
               <ul className="space-y-3 text-lg text-muted-foreground">
@@ -43,7 +43,7 @@ const About = () => {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="glass-card border-white/5">
             <CardContent className="p-8">
               <h2 className="text-3xl font-bold mb-4">联系我们</h2>
               <div className="space-y-2 text-lg text-muted-foreground">

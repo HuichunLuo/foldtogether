@@ -42,7 +42,7 @@ const Tutorials = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {tutorials.map((tutorial, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+            <Card key={index} className="hover:shadow-[var(--shadow-card)] transition-all duration-300 glass-card border-white/5 hover:border-primary/30">
               <CardHeader>
                 <CardTitle>{tutorial.title}</CardTitle>
                 <CardDescription>{tutorial.description}</CardDescription>

@@ -98,12 +98,21 @@ export default {
             transform: "translateY(-20px)",
           },
         },
+        "gradient": {
+          "0%, 100%": {
+            backgroundPosition: "0% 50%",
+          },
+          "50%": {
+            backgroundPosition: "100% 50%",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fold-in": "fold-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)",
-        "float": "float 3s ease-in-out infinite",
+        "float": "float 6s ease-in-out infinite",
+        "gradient": "gradient 3s ease infinite",
       },
     },
   },

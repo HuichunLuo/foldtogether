@@ -188,12 +188,15 @@ const WorkDetail = () => {
           返回
         </Button>
 
-        <Card className="overflow-hidden">
-          <img
-            src={work.image_url}
-            alt={work.title}
-            className="w-full max-h-[600px] object-contain bg-muted"
-          />
+        <Card className="overflow-hidden glass-card border-white/5">
+          <div className="relative">
+            <img
+              src={work.image_url}
+              alt={work.title}
+              className="w-full max-h-[600px] object-contain bg-black"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+          </div>
           <CardContent className="p-8">
             <div className="flex items-start justify-between mb-6">
               <div className="flex-1">
@@ -234,19 +237,19 @@ const WorkDetail = () => {
               </div>
 
               {user ? (
-                <form onSubmit={handleSubmitComment} className="space-y-4">
-                  <Textarea
-                    placeholder="分享您的想法..."
-                    value={newComment}
-                    onChange={(e) => setNewComment(e.target.value)}
-                    className="min-h-24"
-                  />
-                  <Button type="submit" disabled={submitting || !newComment.trim()}>
-                    {submitting ? "发布中..." : "发布评论"}
-                  </Button>
-                </form>
+              <form onSubmit={handleSubmitComment} className="space-y-4">
+                <Textarea
+                  placeholder="分享您的想法..."
+                  value={newComment}
+                  onChange={(e) => setNewComment(e.target.value)}
+                  className="min-h-24 bg-white/5 border-white/10 focus:border-primary/50"
+                />
+                <Button type="submit" disabled={submitting || !newComment.trim()} variant="glass">
+                  {submitting ? "发布中..." : "发布评论"}
+                </Button>
+              </form>
               ) : (
-                <Card className="p-6 text-center">
+                <Card className="p-6 text-center glass-card border-white/5">
                   <p className="text-muted-foreground mb-4">登录后参与评论</p>
                   <Link to="/auth">
                     <Button>登录</Button>
@@ -256,8 +259,8 @@ const WorkDetail = () => {
 
               <div className="space-y-4">
                 {comments.map((comment) => (
-                  <Card key={comment.id} className="p-6">
-                    <div className="flex items-start gap-4">
+                <Card key={comment.id} className="p-6 glass-card border-white/5">
+                  <div className="flex items-start gap-4">
                       <Avatar>
                         <AvatarImage src={comment.profiles.avatar_url || undefined} />
                         <AvatarFallback>{comment.profiles.name[0]}</AvatarFallback>

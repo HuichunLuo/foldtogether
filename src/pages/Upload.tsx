@@ -96,7 +96,7 @@ const Upload = () => {
       <Navbar />
       
       <div className="container mx-auto px-4 py-24 max-w-3xl">
-        <Card>
+        <Card className="glass-card border-white/10">
           <CardHeader>
             <CardTitle className="text-3xl">上传作品</CardTitle>
             <CardDescription>分享您的折纸创作</CardDescription>
@@ -105,7 +105,7 @@ const Upload = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="image">作品图片 *</Label>
-                <div className="border-2 border-dashed border-border rounded-lg p-8 text-center hover:border-primary transition-colors cursor-pointer">
+                <div className="border-2 border-dashed border-white/10 rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer bg-white/5">
                   <input
                     id="image"
                     type="file"

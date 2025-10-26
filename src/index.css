@@ -8,87 +8,100 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Paper White Theme - 纸白主题 */
-    --background: 38 44% 96%;
-    --foreground: 218 28% 18%;
-    --card: 38 44% 98%;
-    --card-foreground: 218 28% 18%;
-    --popover: 38 44% 98%;
-    --popover-foreground: 218 28% 18%;
+    /* Modern Dark Theme - 现代暗黑主题 */
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
     
-    /* Soft Gold - 柔光金 */
-    --primary: 38 31% 72%;
-    --primary-foreground: 218 28% 18%;
+    /* Gold Accent - 金色点缀 */
+    --primary: 38 90% 60%;
+    --primary-foreground: 0 0% 8%;
     
-    /* Fantasy Night Blue - 幻夜蓝 */
-    --secondary: 218 28% 26%;
-    --secondary-foreground: 38 44% 96%;
+    /* Subtle Gray - 柔和灰 */
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 95%;
     
-    /* Accent Pink - 梦境粉 */
-    --accent: 340 75% 75%;
-    --accent-foreground: 218 28% 18%;
+    /* Rose Accent - 玫瑰金 */
+    --accent: 340 65% 55%;
+    --accent-foreground: 0 0% 95%;
     
-    --muted: 38 20% 88%;
-    --muted-foreground: 218 15% 45%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
     --destructive: 0 84% 60%;
-    --destructive-foreground: 38 44% 96%;
-    --border: 38 20% 85%;
-    --input: 38 20% 85%;
-    --ring: 38 31% 72%;
-    --radius: 0.75rem;
+    --destructive-foreground: 0 0% 95%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 38 90% 60%;
+    --radius: 1rem;
     
-    --sidebar-background: 38 44% 98%;
-    --sidebar-foreground: 218 28% 18%;
-    --sidebar-primary: 38 31% 72%;
-    --sidebar-primary-foreground: 218 28% 18%;
-    --sidebar-accent: 38 20% 92%;
-    --sidebar-accent-foreground: 218 28% 18%;
-    --sidebar-border: 38 20% 85%;
-    --sidebar-ring: 38 31% 72%;
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 38 90% 60%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 38 90% 60%;
     
     /* Custom Design Tokens */
-    --gradient-hero: linear-gradient(135deg, hsl(38 31% 72%), hsl(340 75% 75%));
-    --gradient-card: linear-gradient(180deg, hsl(38 44% 98%), hsl(38 44% 95%));
-    --shadow-elegant: 0 10px 30px -10px hsl(38 31% 72% / 0.3);
-    --shadow-hover: 0 20px 40px -15px hsl(38 31% 72% / 0.4);
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --gradient-gold: linear-gradient(135deg, hsl(38 90% 60%), hsl(45 95% 65%));
+    --gradient-rose: linear-gradient(135deg, hsl(340 65% 55%), hsl(350 70% 60%));
+    --gradient-overlay: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.8));
+    --shadow-glow: 0 0 40px hsl(38 90% 60% / 0.2);
+    --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+    --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.5);
   }
   
   .dark {
-    --background: 218 28% 12%;
-    --foreground: 38 44% 96%;
-    --card: 218 28% 15%;
-    --card-foreground: 38 44% 96%;
-    --popover: 218 28% 15%;
-    --popover-foreground: 38 44% 96%;
-    --primary: 38 31% 72%;
-    --primary-foreground: 218 28% 12%;
-    --secondary: 218 28% 20%;
-    --secondary-foreground: 38 44% 96%;
-    --accent: 340 75% 65%;
-    --accent-foreground: 38 44% 96%;
-    --muted: 218 20% 22%;
-    --muted-foreground: 38 20% 65%;
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 38 90% 60%;
+    --primary-foreground: 0 0% 8%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 95%;
+    --accent: 340 65% 55%;
+    --accent-foreground: 0 0% 95%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
     --destructive: 0 62% 50%;
-    --destructive-foreground: 38 44% 96%;
-    --border: 218 20% 22%;
-    --input: 218 20% 22%;
-    --ring: 38 31% 72%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 38 90% 60%;
     
-    --sidebar-background: 218 28% 10%;
-    --sidebar-foreground: 38 44% 96%;
-    --sidebar-primary: 38 31% 72%;
-    --sidebar-primary-foreground: 218 28% 12%;
-    --sidebar-accent: 218 20% 18%;
-    --sidebar-accent-foreground: 38 44% 96%;
-    --sidebar-border: 218 20% 20%;
-    --sidebar-ring: 38 31% 72%;
-    
-    --gradient-hero: linear-gradient(135deg, hsl(38 31% 52%), hsl(340 75% 55%));
-    --gradient-card: linear-gradient(180deg, hsl(218 28% 15%), hsl(218 28% 12%));
-    --shadow-elegant: 0 10px 30px -10px hsl(0 0% 0% / 0.5);
-    --shadow-hover: 0 20px 40px -15px hsl(0 0% 0% / 0.6);
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 38 90% 60%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 38 90% 60%;
   }
+}
+
+/* Glass Effect Utilities */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 @layer base {
