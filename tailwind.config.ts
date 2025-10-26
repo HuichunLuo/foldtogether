@@ -80,10 +80,30 @@ export default {
             height: "0",
           },
         },
+        "fold-in": {
+          "0%": {
+            transform: "perspective(1000px) rotateY(-90deg)",
+            opacity: "0",
+          },
+          "100%": {
+            transform: "perspective(1000px) rotateY(0deg)",
+            opacity: "1",
+          },
+        },
+        "float": {
+          "0%, 100%": {
+            transform: "translateY(0px)",
+          },
+          "50%": {
+            transform: "translateY(-20px)",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fold-in": "fold-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "float": "float 3s ease-in-out infinite",
       },
     },
   },
