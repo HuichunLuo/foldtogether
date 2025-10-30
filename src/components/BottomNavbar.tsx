@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import { Home, Upload, User, Heart, Search } from "lucide-react";
+import { Home, Upload, User, Heart, Search, Smartphone } from "lucide-react";
 
 const BottomNavbar = () => {
   const { user } = useAuth();
@@ -51,6 +51,16 @@ const BottomNavbar = () => {
           }`}
         >
           <Heart className="w-6 h-6" />
+        </Link>
+
+        {/* 移动端访问 */}
+        <Link 
+          to="/mobile" 
+          className={`flex items-center justify-center py-3 px-4 rounded-lg transition-colors ${
+            isActive('/mobile') ? 'text-primary' : 'text-gray-400 hover:text-white'
+          }`}
+        >
+          <Smartphone className="w-6 h-6" />
         </Link>
 
         {/* 个人中心 */}

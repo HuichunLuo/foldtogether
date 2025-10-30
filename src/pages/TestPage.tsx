@@ -1,61 +1,50 @@
+import { useState } from "react";
+import BottomNavbar from "@/components/BottomNavbar";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
 const TestPage = () => {
+  const [count, setCount] = useState(0);
+
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
-      <h1 className="text-4xl font-bold text-center text-gray-900 mb-8">
-        测试页面
-      </h1>
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-lg shadow-md p-6 mb-6">
-          <h2 className="text-2xl font-semibold text-gray-800 mb-4">基本功能测试</h2>
-          <p className="text-gray-600 mb-4">
-            如果您能看到这个页面，说明 React 应用正在正常运行。
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            <div className="bg-red-100 p-4 rounded-lg text-center">
-              <div className="text-2xl mb-2">🌸</div>
-              <div className="text-sm font-medium">樱花折纸</div>
-            </div>
-            <div className="bg-blue-100 p-4 rounded-lg text-center">
-              <div className="text-2xl mb-2">🕊️</div>
-              <div className="text-sm font-medium">千纸鹤</div>
-            </div>
-            <div className="bg-pink-100 p-4 rounded-lg text-center">
-              <div className="text-2xl mb-2">🌹</div>
-              <div className="text-sm font-medium">玫瑰花</div>
-            </div>
-            <div className="bg-green-100 p-4 rounded-lg text-center">
-              <div className="text-2xl mb-2">🦋</div>
-              <div className="text-sm font-medium">蝴蝶</div>
-            </div>
-            <div className="bg-purple-100 p-4 rounded-lg text-center">
-              <div className="text-2xl mb-2">🪷</div>
-              <div className="text-sm font-medium">莲花</div>
-            </div>
-            <div className="bg-yellow-100 p-4 rounded-lg text-center">
-              <div className="text-2xl mb-2">⭐</div>
-              <div className="text-sm font-medium">星星</div>
-            </div>
-          </div>
-        </div>
-        
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-2xl font-semibold text-gray-800 mb-4">状态检查</h2>
-          <div className="space-y-2">
-            <div className="flex items-center">
-              <div className="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
-              <span className="text-gray-700">React 组件渲染正常</span>
-            </div>
-            <div className="flex items-center">
-              <div className="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
-              <span className="text-gray-700">Tailwind CSS 样式正常</span>
-            </div>
-            <div className="flex items-center">
-              <div className="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
-              <span className="text-gray-700">TypeScript 编译正常</span>
-            </div>
-          </div>
+    <div className="min-h-screen bg-gray-900 pb-16">
+      {/* 顶部导航栏 */}
+      <div className="px-4 py-4 border-b border-gray-700">
+        <div className="flex items-center justify-between">
+          <h1 className="text-lg font-semibold text-white">测试页面</h1>
+          <div className="w-16"></div>
         </div>
       </div>
+
+      {/* 测试内容 */}
+      <div className="px-4 py-6">
+        <Card className="bg-gray-800 border-gray-700">
+          <CardContent className="p-8 text-center">
+            <h2 className="text-2xl text-white mb-4">React 渲染测试</h2>
+            <p className="text-gray-300 mb-6">
+              如果您能看到这个页面，说明React组件正常工作。
+            </p>
+            
+            <div className="mb-6">
+              <p className="text-gray-400 mb-2">计数器测试:</p>
+              <div className="text-4xl font-bold text-primary mb-4">{count}</div>
+              <Button 
+                onClick={() => setCount(count + 1)}
+                className="bg-primary hover:bg-primary/90 text-white"
+              >
+                点击 +1
+              </Button>
+            </div>
+
+            <div className="text-sm text-gray-500">
+              <p>当前时间: {new Date().toLocaleString()}</p>
+              <p>页面状态: 正常运行</p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <BottomNavbar />
     </div>
   );
 };
