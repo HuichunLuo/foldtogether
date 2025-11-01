@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import BottomNavbar from "@/components/BottomNavbar";
 import RealWorksGrid from "@/components/RealWorksGrid";
 import RecommendationSection from "@/components/RecommendationSection";
+import FlyingPlane from "@/components/FlyingPlane";
 import { Button } from "@/components/ui/button";
 import { ArrowUp, Sparkles } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -72,6 +73,9 @@ const Home = () => {
         </div>
         <p className="text-sm text-gray-300 text-center mt-1">{t('home.subtitle')}</p>
       </div>
+
+      {/* Flying Plane */}
+      <FlyingPlane />
 
       {/* Real Works Grid */}
       <div className="px-4 py-6">
